@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+main {
+  width: min(90%, 1100px);
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.items {
+  min-height: 260px;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.items:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.fruit {
+  font-size: 70px;
+  line-height: 1.2;
+}
+
+.items h2 {
+  margin: 15px 0 10px;
+  font-size: 22px;
+}
+
+.items p {
+  margin-bottom: 20px;
+  color: green;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.items button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: green;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.items button:hover {
+  background-color: #1b5e20;
+}
+
+.items button:focus-visible {
+  outline: 3px solid #81c784;
+  outline-offset: 3px;
+}
+
+@media (max-width: 425px) {
+  main {
+    width: 90%;
+    margin: 30px auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 426px) and (max-width: 1023px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

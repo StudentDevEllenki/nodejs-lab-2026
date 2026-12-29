@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+
+content="width=device-width, initial-scale=1.0">
+
+<title>Shopify Shopping Cart</title>
+
+<style>
+
+* {
+
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+}
+
+body {
+
+font-family: Arial, sans-serif;
+
+background-color: #f5f5f5;
+
+}
+
+/* =====================
+
+NAVIGATION
+
+===================== */
+
+nav {
+
+width: 100%;
+
+min-height: 70px;
+
+background-color: #2e7d32;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+padding: 20px 50px;
+
+}
+
+nav a {
+
+color: white;
+
+text-decoration: none;
+
+}
+
+nav > span {
+
+color: white;
+
+font-size: 22px;
+
+font-weight: bold;
+
+}
+
+nav ul {
+
+display: flex;
+
+gap: 25px;
+
+list-style: none;
+
+}
+
+nav ul li {
+
+color: white;
+
+}
+
+nav ul li a {
+
+font-size: 16px;
+
+}
+
+nav ul li a:hover {
+
+color: #c8e6c9;
+
+}
+
+.cart-icon {
+
+display: none;
+
+color: white;
+
+cursor: pointer;
+
+}
+
+.items-count {
+
+background-color: red;
+
+color: white;
+
+padding: 2px 6px;
+
+border-radius: 50%;
+
+font-size: 12px;
+
+}
+
+/* =====================
+
+FRUIT SIDE
+
+===================== */
+
+.fruits-side {
+
+width: 90%;
+
+max-width: 1000px;
+
+min-height: 400px;
+
+margin: 50px auto;
+
+background:
+
+linear-gradient(
+
+rgba(0, 0, 0, 0.3),
+
+rgba(0, 0, 0, 0.3)
+
+);
+
+border-radius: 15px;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 25px;
+
+}
+
+.fruits-side span {
+
+font-size: 50px;
+
+font-weight: bold;
+
+color: #2e7d32;
+
+}
+
+.fruits-side button {
+
+background-color: #2e7d32;
+
+border: none;
+
+padding: 15px 30px;
+
+border-radius: 8px;
+
+}
+
+.fruits-side button a {
+
+color: white;
+
+text-decoration: none;
+
+font-size: 18px;
+
+}
+
+.fruits-side button:hover {
+
+background-color: #1b5e20;
+
+}
+
+/* =====================
+
+CART
+
+===================== */
+
+.cart {
+
+position: fixed;
+
+top: 0;
+
+right: 0;
+
+width: 400px;
+
+height: 100vh;
+
+background-color: white;
+
+box-shadow:
+
+-5px 0 15px
+
+rgba(0, 0, 0, 0.3);
+
+visibility: hidden;
+
+opacity: 0;
+
+z-index: -9;
+
+transition: all 0.5s;
+
+}
+
+.cart header {
+
+height: 70px;
+
+background-color: #2e7d32;
+
+color: white;
+
+padding: 20px;
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+}
+
+.cart header a {
+
+color: white;
+
+text-decoration: none;
+
+font-size: 20px;
+
+}
+
+.exit {
+
+cursor: pointer;
+
+font-size: 22px;
+
+}
+
+.cart main {
+
+padding: 20px;
+
+}
+
+.cart ol {
+
+display: grid;
+
+grid-template-columns:
+
+1fr 70px 80px;
+
+gap: 10px;
+
+list-style: none;
+
+font-weight: bold;
+
+padding-bottom: 15px;
+
+border-bottom: 2px solid #ddd;
+
+}
+
+#ul {
+
+list-style: none;
+
+}
+
+#ul li {
+
+display: grid;
+
+grid-template-columns:
+
+1fr 60px 80px;
+
+gap: 10px;
+
+padding: 15px 0;
+
+border-bottom: 1px solid #ddd;
+
+}
+
+/* =====================
+
+MOBILE
+
+===================== */
+
+@media (max-width: 600px) {
+
+nav {
+
+padding: 15px;
+
+flex-direction: column;
+
+gap: 15px;
+
+}
+
+nav ul {
+
+gap: 15px;
+
+flex-wrap: wrap;
+
+justify-content: center;
+
+}
+
+nav > span {
+
+font-size: 20px;
+
+}
+
+.fruits-side {
+
+min-height: 300px;
+
+margin-top: 30px;
+
+}
+
+.fruits-side span {
+
+font-size: 35px;
+
+}
+
+.cart {
+
+width: 100%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section>
+
+<!-- =====================
+
+NAVIGATION
+
+===================== -->
+
+<nav>
+
+<span>
+
+<a href="index.html">
+
+🛍 Shopping Cart
+
+</a>
+
+</span>
+
+<ul>
+
+<li>
+
+<a href="index.html">
+
+Home
+
+</a>
+
+</li>
+
+<li>
+
+<a href="signup.html">
+
+Signup
+
+</a>
+
+</li>
+
+<li>
+
+<a href="login.html">
+
+Login
+
+</a>
+
+</li>
+
+<li>
+
+<span onclick="openBucket()"
+
+style="cursor:pointer">
+
+🛒
+
+</span>
+
+<span class="items-count">
+
+0
+
+</span>
+
+</li>
+
+</ul>
+
+<span onclick="openBucket()"
+
+class="cart-icon">
+
+🛒
+
+</span>
+
+</nav>
+
+<!-- =====================
+
+SHOP NOW
+
+===================== -->
+
+<main class="fruits-side">
+
+<span>
+
+🍎 Buy Fruits 🍌
+
+</span>
+
+<button>
+
+<a href="fruit-aisle.html">
+
+Shop Now →
+
+</a>
+
+</button>
+
+</main>
+
+<!-- =====================
+
+CART
+
+===================== -->
+
+<div class="cart">
+
+<header>
+
+<span>
+
+<a href="index.html">
+
+🛍 Shopify
+
+</a>
+
+</span>
+
+<span class="exit"
+
+onclick="closeBucket()">
+
+✖
+
+</span>
+
+</header>
+
+<main>
+
+<ol>
+
+<li>
+
+Item Name
+
+</li>
+
+<li>
+
+Qty
+
+</li>
+
+<li>
+
+Total
+
+</li>
+
+</ol>
+
+<section>
+
+<ul id="ul">
+
+<!-- Cart items appear here -->
+
+</ul>
+
+</section>
+
+</main>
+
+</div>
+
+</section>
+
+<!-- =====================
+
+JAVASCRIPT
+
+===================== -->
+
+<script>
+
+const top_items_count =
+
+document.querySelector(".items-count");
+
+const cart =
+
+document.querySelector(".cart");
+
+/* Initial cart count */
+
+top_items_count.innerHTML = "0";
+
+/* =====================
+
+OPEN CART
+
+===================== */
+
+function openBucket() {
+
+cart.style.visibility = "visible";
+
+cart.style.opacity = "1";
+
+cart.style.zIndex = "9";
+
+}
+
+/* =====================
+
+CLOSE CART
+
+===================== */
+
+function closeBucket() {
+
+cart.style.visibility = "hidden";
+
+cart.style.opacity = "0";
+
+cart.style.zIndex = "-9";
+
+}
+
+</script>
+
+</body>
+
+</html>
