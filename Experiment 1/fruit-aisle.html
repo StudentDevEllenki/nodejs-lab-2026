@@ -1,649 +1,121 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Fruit-Aisle</title>
-
-<!-- Font Awesome -->
-
-<link rel="stylesheet"
-
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-<style>
-
-* {
-
-margin: 0;
-
-padding: 0;
-
-box-sizing: border-box;
-
-font-family: Arial, sans-serif;
-
-}
-
-body {
-
-background: #f5f5f5;
-
-}
-
-/* Navigation */
-
-nav {
-
-height: 70px;
-
-background: #2e7d32;
-
-display: flex;
-
-align-items: center;
-
-justify-content: space-between;
-
-padding: 0 50px;
-
-color: white;
-
-}
-
-nav span a {
-
-color: white;
-
-text-decoration: none;
-
-font-size: 22px;
-
-font-weight: bold;
-
-}
-
-nav ul {
-
-display: flex;
-
-align-items: center;
-
-gap: 25px;
-
-list-style: none;
-
-}
-
-nav ul li a {
-
-color: white;
-
-text-decoration: none;
-
-font-size: 16px;
-
-}
-
-nav ul li a:hover {
-
-color: #c8e6c9;
-
-}
-
-.cart-icon {
-
-color: white;
-
-cursor: pointer;
-
-font-size: 20px;
-
-position: relative;
-
-}
-
-.items-count {
-
-background: red;
-
-color: white;
-
-border-radius: 50%;
-
-padding: 3px 7px;
-
-font-size: 12px;
-
-position: relative;
-
-top: -10px;
-
-left: -5px;
-
-}
-
-/* Main */
-
-main {
-
-width: 90%;
-
-max-width: 1100px;
-
-margin: 50px auto;
-
-display: grid;
-
-grid-template-columns: repeat(4, 1fr);
-
-gap: 25px;
-
-}
-
-.items {
-
-background: white;
-
-border-radius: 12px;
-
-padding: 25px;
-
-text-align: center;
-
-box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-
-transition: 0.3s;
-
-}
-
-.items:hover {
-
-transform: translateY(-5px);
-
-}
-
-.fruit-image {
-
-font-size: 80px;
-
-margin-bottom: 15px;
-
-}
-
-.items h2 {
-
-color: #333;
-
-margin-bottom: 10px;
-
-}
-
-.price {
-
-color: #2e7d32;
-
-font-size: 20px;
-
-font-weight: bold;
-
-margin-bottom: 15px;
-
-}
-
-.add-btn {
-
-background: #2e7d32;
-
-color: white;
-
-border: none;
-
-padding: 10px 20px;
-
-border-radius: 5px;
-
-cursor: pointer;
-
-font-size: 15px;
-
-}
-
-.add-btn:hover {
-
-background: #1b5e20;
-
-}
-
-/* Cart */
-
-.cart {
-
-display: none;
-
-position: fixed;
-
-top: 70px;
-
-right: 20px;
-
-width: 350px;
-
-max-height: 500px;
-
-overflow-y: auto;
-
-background: white;
-
-padding: 25px;
-
-border-radius: 10px;
-
-box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-
-z-index: 1000;
-
-}
-
-.cart h2 {
-
-margin-bottom: 20px;
-
-color: #333;
-
-}
-
-.cart-item {
-
-display: flex;
-
-justify-content: space-between;
-
-align-items: center;
-
-padding: 10px 0;
-
-border-bottom: 1px solid #ddd;
-
-}
-
-.remove-btn {
-
-background: #e53935;
-
-color: white;
-
-border: none;
-
-padding: 5px 8px;
-
-border-radius: 4px;
-
-cursor: pointer;
-
-}
-
-.total {
-
-margin-top: 20px;
-
-font-size: 20px;
-
-font-weight: bold;
-
-color: #2e7d32;
-
-}
-
-.close-btn {
-
-float: right;
-
-background: #333;
-
-color: white;
-
-border: none;
-
-padding: 5px 10px;
-
-cursor: pointer;
-
-border-radius: 4px;
-
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-
-main {
-
-grid-template-columns: repeat(2, 1fr);
-
-}
-
-nav {
-
-padding: 0 20px;
-
-}
-
-}
-
-@media (max-width: 600px) {
-
-nav {
-
-height: auto;
-
-padding: 15px;
-
-flex-direction: column;
-
-gap: 15px;
-
-}
-
-nav ul {
-
-gap: 15px;
-
-}
-
-main {
-
-grid-template-columns: 1fr;
-
-}
-
-.cart {
-
-width: 90%;
-
-right: 5%;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit-Aisle</title>
+  <link rel="stylesheet" href="responsive.css">
 </head>
 
 <body>
-
-<!-- Navigation -->
-
-<nav>
-
-<span>
-
-<a href="index.html">
-
-<i class="fas fa-shopping-bag"></i>
-
-Shopify Shopping Cart
-
-</a>
-
-</span>
-
-<ul>
-
-<li>
-
-<a href="index.html">Home</a>
-
-</li>
-
-<li>
-
-<a href="signup.html">Signup</a>
-
-</li>
-
-<li>
-
-<a href="login.html">Login</a>
-
-</li>
-
-<li>
-
-<span class="cart-icon" onclick="openBucket()">
-
-<i class="fas fa-shopping-cart"></i>
-
-<span class="items-count" id="itemsCount">0</span>
-
-</span>
-
-</li>
-
-</ul>
-
-</nav>
-
-<!-- Fruits -->
-
-<main>
-
-<div class="items">
-
-<div class="fruit-image">🍎</div>
-
-<h2>Apples</h2>
-
-<div class="price">₹100</div>
-
-<button class="add-btn"
-
-onclick="addToCart('Apples', 100)">
-
-Add to Cart
-
-</button>
-
-</div>
-
-<div class="items">
-
-<div class="fruit-image">🍋</div>
-
-<h2>Lemons</h2>
-
-<div class="price">₹200</div>
-
-<button class="add-btn"
-
-onclick="addToCart('Lemons', 200)">
-
-Add to Cart
-
-</button>
-
-</div>
-
-<div class="items">
-
-<div class="fruit-image">🍓</div>
-
-<h2>Strawberries</h2>
-
-<div class="price">₹300</div>
-
-<button class="add-btn"
-
-onclick="addToCart('Strawberries', 300)">
-
-Add to Cart
-
-</button>
-
-</div>
-
-<div class="items">
-
-<div class="fruit-image">🍌</div>
-
-<h2>Bananas</h2>
-
-<div class="price">₹400</div>
-
-<button class="add-btn"
-
-onclick="addToCart('Bananas', 400)">
-
-Add to Cart
-
-</button>
-
-</div>
-
-</main>
-
-<!-- Shopping Cart -->
-
-<div class="cart" id="cart">
-
-<button class="close-btn" onclick="openBucket()">
-
-X
-
-</button>
-
-<h2>
-
-<i class="fas fa-shopping-cart"></i>
-
-Your Cart
-
-</h2>
-
-<div id="cartItems">
-
-<p>Your cart is empty.</p>
-
-</div>
-
-<div class="total">
-
-Total: ₹<span id="total">0</span>
-
-</div>
-
-</div>
-
-<script>
-
-let cart = [];
-
-function addToCart(name, price) {
-
-cart.push({
-
-name: name,
-
-price: price
-
-});
-
-updateCart();
-
-}
-
-function removeFromCart(index) {
-
-cart.splice(index, 1);
-
-updateCart();
-
-}
-
-function updateCart() {
-
-const cartItems = document.getElementById("cartItems");
-
-const itemsCount = document.getElementById("itemsCount");
-
-const total = document.getElementById("total");
-
-itemsCount.textContent = cart.length;
-
-if (cart.length === 0) {
-
-cartItems.innerHTML =
-
-"<p>Your cart is empty.</p>";
-
-total.textContent = "0";
-
-return;
-
-}
-
-let html = "";
-
-let totalPrice = 0;
-
-cart.forEach((item, index) => {
-
-totalPrice += item.price;
-
-html += `
-
-<div class="cart-item">
-
-<span>
-
-${item.name} - ₹${item.price}
-
-</span>
-
-<button class="remove-btn"
-
-onclick="removeFromCart(${index})">
-
-Remove
-
-</button>
-
-</div>
-
-`;
-
-});
-
-cartItems.innerHTML = html;
-
-total.textContent = totalPrice;
-
-}
-
-function openBucket() {
-
-const cartBox = document.getElementById("cart");
-
-if (cartBox.style.display === "block") {
-
-cartBox.style.display = "none";
-
-} else {
-
-cartBox.style.display = "block";
-
-}
-
-}
-
-</script>
-
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      🍎 Fruit-Aisle
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="signup.html">Signup</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li>
+        <button class="cart-button" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-panel">
+          🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Fruits -->
+  <main>
+    <div class="items">
+      <div class="fruit">🍎</div>
+      <h2>Apples</h2>
+      <p class="price">₹100</p>
+      <button class="add-to-cart" type="button" data-name="Apples" data-price="100">Add to Cart</button>
+    </div>
+
+    <div class="items">
+      <div class="fruit">🍋</div>
+      <h2>Lemons</h2>
+      <p class="price">₹200</p>
+      <button class="add-to-cart" type="button" data-name="Lemons" data-price="200">Add to Cart</button>
+    </div>
+
+    <div class="items">
+      <div class="fruit">🍓</div>
+      <h2>Strawberries</h2>
+      <p class="price">₹300</p>
+      <button class="add-to-cart" type="button" data-name="Strawberries" data-price="300">Add to Cart</button>
+    </div>
+
+    <div class="items">
+      <div class="fruit">🍌</div>
+      <h2>Bananas</h2>
+      <p class="price">₹400</p>
+      <button class="add-to-cart" type="button" data-name="Bananas" data-price="400">Add to Cart</button>
+    </div>
+  </main>
+
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" hidden>
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p class="cart-total">Total: ₹<span id="cart-total">0</span></p>
+  </aside>
+
+  <script>
+    const cart = new Map();
+    const cartPanel = document.getElementById("cart-panel");
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const cartTotal = document.getElementById("cart-total");
+    const cartToggle = document.getElementById("cart-toggle");
+
+    document.querySelectorAll(".add-to-cart").forEach((button) => {
+      button.addEventListener("click", () => {
+        const { name, price } = button.dataset;
+        const item = cart.get(name) || { price: Number(price), quantity: 0 };
+        item.quantity += 1;
+        cart.set(name, item);
+        updateCart();
+      });
+    });
+
+    cartToggle.addEventListener("click", () => {
+      cartPanel.hidden = !cartPanel.hidden;
+      cartToggle.setAttribute("aria-expanded", String(!cartPanel.hidden));
+    });
+
+    function updateCart() {
+      cartItems.replaceChildren();
+      let totalQuantity = 0;
+      let totalPrice = 0;
+
+      cart.forEach((item, name) => {
+        totalQuantity += item.quantity;
+        totalPrice += item.price * item.quantity;
+
+        const listItem = document.createElement("li");
+        const description = document.createElement("span");
+        description.textContent = `${name} × ${item.quantity} — ₹${item.price * item.quantity}`;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => {
+          cart.delete(name);
+          updateCart();
+        });
+
+        listItem.append(description, removeButton);
+        cartItems.append(listItem);
+      });
+
+      cartCount.textContent = totalQuantity;
+      cartTotal.textContent = totalPrice;
+    }
+  </script>
 </body>
 
 </html>
