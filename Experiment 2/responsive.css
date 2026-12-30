@@ -1,0 +1,38 @@
+/* Small theme styles; Bootstrap provides the responsive layout and components. */
+body {
+  background-color: #f5f7f5;
+}
+
+.bg-fruit {
+  background-color: #2e7d32;
+}
+
+.bg-fruit-hero {
+  background: linear-gradient(135deg, #81c784, #388e3c);
+}
+
+.btn-fruit {
+  border-color: #2e7d32;
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+.btn-fruit:hover,
+.btn-fruit:focus {
+  border-color: #1b5e20;
+  background-color: #1b5e20;
+  color: #fff;
+}
+
+.fruit-emoji {
+  margin-bottom: 1rem;
+  font-size: 4rem;
+}
+
+.price {
+  color: #2e7d32;
+}
+
+.form-card {
+  max-width: 32rem;
+}
