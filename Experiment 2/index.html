@@ -47,7 +47,8 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
     </div>
     <div class="offcanvas-body">
-      <ul class="list-group" id="cart-list"></ul>
+      <ul class="list-group mb-3" id="cart-list"></ul>
+      <p class="fw-bold">Total: ₹<span id="cart-total">0</span></p>
     </div>
   </aside>
 
@@ -55,20 +56,84 @@
   <script>
     const cartList = document.getElementById("cart-list");
     const itemCount = document.querySelector(".items-count");
-    let count = 0;
+    const cartTotal = document.getElementById("cart-total");
+    const foodCart = JSON.parse(localStorage.getItem("food_cart") || "[]");
 
-    function addItem(name, quantity, price) {
-      const item = document.createElement("li");
-      item.className = "list-group-item d-flex justify-content-between";
-      item.textContent = `${name} — Qty: ${quantity} — ₹${quantity * price}`;
-      cartList.appendChild(item);
-      count += quantity;
-      itemCount.textContent = count;
+    function saveCart() {
+      localStorage.setItem("food_cart", JSON.stringify(foodCart));
     }
 
-    // Sample products for demonstrating the cart on the home page.
-    addItem("Apple", 2, 100);
-    addItem("Banana", 3, 50);
+    function showCart() {
+      cartList.replaceChildren();
+      let totalQuantity = 0;
+      let totalPrice = 0;
+
+      foodCart.forEach((entry, index) => {
+        totalQuantity += entry.Qty;
+        totalPrice += entry.Price * entry.Qty;
+
+        const row = document.createElement("li");
+        row.className = "list-group-item d-flex justify-content-between align-items-center gap-2";
+
+        const description = document.createElement("span");
+        description.textContent = `${entry.Product} — Qty: ${entry.Qty} — ₹${entry.Price * entry.Qty}`;
+
+        const controls = document.createElement("div");
+        controls.className = "btn-group btn-group-sm";
+
+        const decreaseButton = document.createElement("button");
+        decreaseButton.className = "btn btn-outline-secondary";
+        decreaseButton.type = "button";
+        decreaseButton.textContent = "−";
+        decreaseButton.setAttribute("aria-label", `Decrease ${entry.Product} quantity`);
+        decreaseButton.addEventListener("click", () => {
+          if (entry.Qty > 1) {
+            entry.Qty -= 1;
+          } else {
+            foodCart.splice(index, 1);
+          }
+          saveCart();
+          showCart();
+        });
+
+        const increaseButton = document.createElement("button");
+        increaseButton.className = "btn btn-outline-secondary";
+        increaseButton.type = "button";
+        increaseButton.textContent = "+";
+        increaseButton.setAttribute("aria-label", `Increase ${entry.Product} quantity`);
+        increaseButton.addEventListener("click", () => {
+          entry.Qty += 1;
+          saveCart();
+          showCart();
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "btn btn-outline-danger";
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => {
+          foodCart.splice(index, 1);
+          saveCart();
+          showCart();
+        });
+
+        controls.append(decreaseButton, increaseButton, removeButton);
+        row.append(description, controls);
+        cartList.appendChild(row);
+      });
+
+      if (foodCart.length === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.className = "list-group-item text-secondary";
+        emptyMessage.textContent = "Your cart is empty.";
+        cartList.appendChild(emptyMessage);
+      }
+
+      itemCount.textContent = totalQuantity;
+      cartTotal.textContent = totalPrice;
+    }
+
+    showCart();
   </script>
 </body>
 </html>
